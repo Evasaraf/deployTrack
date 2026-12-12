@@ -158,3 +158,105 @@ Screenshots of the generated code and testing results are saved in:
 
 - `docs/screenshots/task2-before/`
 - `docs/screenshots/task2-after/`
+
+----------------------------------------------------------------------------------------------------------
+
+# Task 3: API Testing using Jest and Supertest
+
+## Prompt 1: Generate API Tests
+
+**Prompt given to Code0:**
+
+In the server folder, write Jest + Supertest tests in tests/api.test.js. Use mongodb-memory-server (already installed) and import app from src/app.js, not server.js. Start the in-memory DB in beforeAll with a 120000 ms timeout, clear all collections in afterEach, and disconnect and stop in afterAll. Cover: register returns 201 and a token; duplicate email returns 409; login with wrong password returns 401; GET /api/auth/me without a token returns 401; creating a deployment sets deployedBy to the logged-in user even if the body sends a different ID; invalid environment returns 400; a different user deleting someone else's deployment returns 403; search=( returns 200 and no crash; creating an incident linked to a deployment and adding a timeline update; GET /api/stats/overview returns 200. Show me the diff first.
+
+## What I did
+
+Before generating the tests, I configured Jest in `package.json` and created `tests/setup.js`.
+
+The setup file contains:
+
+```js
+process.env.JWT_SECRET = "test-secret";
+process.env.NODE_ENV = "test";
+```
+
+I also added the Jest configuration:
+
+```json
+"jest": {
+  "testEnvironment": "node",
+  "setupFiles": ["./tests/setup.js"]
+}
+```
+
+Code0 generated the API test file at:
+
+`tests/api.test.js`
+
+The tests use:
+- Jest for running test cases.
+- Supertest for making API requests.
+- MongoDB Memory Server for testing without using the actual database.
+- The Express app imported from `src/app.js`.
+
+## Tests covered
+
+The following 10 test cases were included:
+
+| # | Test case | Expected result |
+|---|---|---|
+| 1 | Register a new user | 201 and token |
+| 2 | Register with duplicate email | 409 Conflict |
+| 3 | Login with wrong password | 401 Unauthorized |
+| 4 | Access `/api/auth/me` without token | 401 Unauthorized |
+| 5 | Create deployment with a different `deployedBy` ID in body | Creator should be the logged-in user |
+| 6 | Create deployment with invalid environment | 400 Bad Request |
+| 7 | Another user tries to delete a deployment | 403 Forbidden |
+| 8 | Search using `(` | 200 OK without crashing |
+| 9 | Create linked incident and add timeline update | Incident and update created successfully |
+| 10 | Get stats overview | 200 OK |
+
+## Running the tests
+
+I ran the tests using:
+
+```powershell
+npm test
+```
+
+The tests were executed using an in-memory MongoDB database. Collections were cleared after each test, and the database connection was closed after testing.
+
+## Issues found and fixes
+
+During testing, I checked the failed test cases and their error messages.
+
+| # | Issue | Fix |
+|---|---|---|
+| 1 | [Write the actual issue, if any] | [Write the fix] |
+| 2 | [Write the actual issue, if any] | [Write the fix] |
+
+If no issues were found, mention:
+
+No additional code changes were required after testing.
+
+## Final test results
+
+- Total test cases: 10
+- Passed: [Actual passing count]
+- Failed: [Actual failing count]
+
+**Final result:** [Write the actual test result after the final run.]
+
+## Outcome
+
+Jest and Supertest were used to test the backend APIs automatically. MongoDB Memory Server provided a separate temporary database for testing.
+
+The tests covered authentication, deployment operations, user permissions, search, incident creation and statistics.
+
+This helped me understand how automated API testing works and why testing is important before considering a backend module complete.
+
+## What I learned
+
+I learned how to write API tests using Jest and Supertest, use an in-memory MongoDB database, test authentication and authorization, and check API responses automatically.
+
+I also understood how automated tests help find problems without manually testing every API through Postman.
