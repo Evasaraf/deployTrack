@@ -13,7 +13,7 @@ const router = Router();
 
 // createSchema is validated in the controller, so we just need protect middleware
 router.post("/", protect, createDeployment);
-router.get("/", getDeployments);
+router.get("/", protect, getDeployments);
 router.get("/:id", protect, getDeploymentById);
 router.put("/:id", protect, updateDeployment);
 router.delete("/:id", protect, deleteDeployment);

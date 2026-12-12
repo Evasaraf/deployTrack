@@ -1,22 +1,25 @@
-import express from "express";
-import cors from "cors";
-import helmet from "helmet";
-import morgan from "morgan";
-import authRoutes from "./routes/auth.routes.js";
-import deploymentRoutes from "./routes/deployment.routes.js";
-import { notFound, errorHandler } from "./middleware/errorHandler.js";
+import dns from "node:dns";
 
-const app = express();
-app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL }));
-app.use(express.json());
-if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+import dotenv from "dotenv";
+dotenv.config();
 
-app.get("/api/health", (req, res) => res.json({ status: "ok" }));
-app.use("/api/auth", authRoutes);
-app.use("/api/deployments", deploymentRoutes);
+import app from "./app.js";
+import { connectDB } from "./config/db.js";
 
-app.use(notFound);
-app.use(errorHandler);
+const PORT = process.env.PORT || 3000;
 
-export default app;
+const startServer = async () => {
+  try {
+    await connectDB(process.env.MONGO_URI);
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start server:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
