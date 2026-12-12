@@ -1,3 +1,4 @@
+
 import { z } from "zod";
 import Deployment from "../models/Deployment.js";
 import { ApiError } from "../middleware/errorHandler.js";
@@ -42,14 +43,16 @@ export const getDeployments = async (req, res) => {
   const pageNum = Math.max(1, parseInt(page, 10) || 1);
   const limitNum = Math.min(100, Math.max(1, parseInt(limit, 10) || 10));
 
-  // Build one filter object including search $or
-  let filter = {};
+  // Build filter object
+  const filter = {};
+
   if (environment) {
     if (!["dev", "staging", "prod"].includes(environment)) {
       throw new ApiError(400, "Invalid environment filter");
     }
     filter.environment = environment;
   }
+
   if (status) {
     if (!["success", "failed", "rolled-back"].includes(status)) {
       throw new ApiError(400, "Invalid status filter");
@@ -57,11 +60,11 @@ export const getDeployments = async (req, res) => {
     filter.status = status;
   }
 
-  const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-  const query = Deployment.find(filter);
+  // Apply search only when a search term is provided
   if (search) {
-    query.$or = [
+    const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    filter.$or = [
       { service: new RegExp(escapedSearch, "i") },
       { version: new RegExp(escapedSearch, "i") },
       { notes: new RegExp(escapedSearch, "i") },
@@ -129,3 +132,4 @@ export const deleteDeployment = async (req, res) => {
   await Deployment.findByIdAndDelete(id);
   res.json({ success: true, data: deployment });
 };
+
