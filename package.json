@@ -10,8 +10,9 @@
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "jest": {
-    "testEnvironment": "node"
-  },
+  "testEnvironment": "node",
+  "setupFiles": ["./tests/setup.js"]
+},
   "keywords": [],
   "author": "Eva Soni",
   "license": "ISC",
