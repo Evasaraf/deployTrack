@@ -86,3 +86,75 @@ Screenshots are saved in:
 ### What I learned
 
 I learned that we should not trust user IDs sent from the frontend because a user could try to act as someone else. The backend should use the logged-in user's ID instead. I also understood why authentication, ownership checks, proper search handling, and testing are important when building APIs.
+
+-----------------------------------------------------------------------------------------------------------
+
+# Task 2: Incident Management and Stats Overview
+
+## Prompt 1: Generate Incident and Stats modules
+
+**Prompt:**
+
+In the server folder, following the structure of the Deployment module, add:
+
+(A) an Incident model with title, description, severity (P1/P2/P3/P4), status (open/investigating/resolved), service, assignee (User ref, optional), relatedDeployment (Deployment ref, optional), createdBy (set from req.user._id, never from the request body), updates[] (message, author, at), resolvedAt (set automatically when status becomes resolved).
+
+(B) incident controller and routes: CRUD, POST /:id/updates to add a timeline entry, filters by severity/status/service, pagination capped at 50, sorted newest first, populate createdBy and relatedDeployment, Zod validation, escape any regex input, protect on ALL routes, only the creator or an admin may update or delete (403 otherwise), invalid IDs return 400.
+
+(C) GET /api/stats/overview (protected) using MongoDB aggregation returning: open incidents grouped by severity, deployment success rate (success count / total), and incident count per service.
+
+Register the routes in app.js under /api/incidents and /api/stats. Show me the diff first.
+
+## What Code0 generated
+
+Code0 added the following files and changes:
+
+- `src/models/Incident.js` – Incident model and its fields.
+- `src/controllers/incident.controller.js` – Incident CRUD, filters, pagination and timeline updates.
+- `src/routes/incident.routes.js` – Incident API routes with authentication.
+- `src/controllers/stats.controller.js` – Stats calculations using MongoDB aggregation.
+- `src/routes/stats.routes.js` – Stats overview route.
+- `src/app.js` – Registered incident and stats routes.
+
+I reviewed the diff and accepted the changes. All six modules loaded successfully.
+
+## Testing in Postman
+
+I tested the following three cases:
+
+| # | Test | Expected result | Result |
+|---|---|---|---|
+| A | Create an incident | 201 Created with incident details | Passed |
+| C | Add an update to an incident timeline | 201 Created with the new update | Passed |
+| G | Get stats overview | 200 OK with severity-wise incidents, deployment success rate and service-wise incident count | Passed |
+
+### Issues noticed during testing
+
+While testing, I initially received a `Not authenticated` response while creating an incident. I checked the authentication setup in Postman and corrected the request to send valid authentication.
+
+After that, the incident creation request worked as expected.
+
+No additional code corrections were required for these three tested cases.
+
+**Note:** The remaining incident tests have not been performed yet.
+
+## Outcome
+
+The Incident Management and Stats Overview modules were added successfully.
+
+I reviewed the generated code and tested incident creation, adding a timeline update and getting the stats overview through Postman.
+
+All three tested cases returned the expected results.
+
+## What I learned
+
+I learned how to create an incident management module, link incidents with deployments, add updates to an incident timeline and use MongoDB aggregation to calculate statistics.
+
+I also understood the importance of sending valid authentication details while testing protected APIs.
+
+## Screenshots
+
+Screenshots of the generated code and testing results are saved in:
+
+- `docs/screenshots/task2-before/`
+- `docs/screenshots/task2-after/`
