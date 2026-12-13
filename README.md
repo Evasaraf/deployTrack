@@ -94,7 +94,7 @@ They cover: registration, duplicate email, wrong password, missing token, deploy
 
 ## AI Development Experience (Code0)
 
-I used Code0 to generate the Deployment and Incident modules and to help with tests. Its first drafts were quick and matched my project structure, but they needed review. I read the code, tested it in Postman, and fixed what was wrong. Details are in [CODE0_LOG.md](CODE0_LOG.md).
+I used Code0 to generate the Deployment and Incident modules and to help with tests. Its first drafts were quick and matched my project structure, but they needed review. I read the code, tested it in Postman, and fixed what was wrong. Details are in [Code0log.md](code0log.md).
 
 | Task | How Code0 helped | What I verified | Outcome |
 |------|------------------|-----------------|---------|
